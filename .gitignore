@@ -1,0 +1,41 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test, type-checking, and coverage output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Generated model artifacts
+*.pkl
+*.pickle
+*.sav
+models/*.sav
+
+# Local datasets (keep folder placeholders only)
+data/raw/*.csv
+data/processed/*.csv
+!data/**/.gitkeep
+
+# Local environment and editor settings
+.env
+.env.*
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Road Surface | DriveSense AI{% endblock %}
+{% block content %}
+<section class="panel"><span class="eyebrow">Model 03</span><h1>Road surface condition</h1><p>Use available engine and vehicle measurements to estimate the road surface category.</p>
+<form action="{{ url_for('main.predict_road_surface') }}" method="post" class="grid form-grid">
+  <div><label>Average vehicle speed</label><input type="number" step="any" name="VehicleSpeedAverage" required></div><div><label>Engine coolant temperature</label><input type="number" step="any" name="EngineCoolantTemperature" required></div>
+  <div><label>Engine RPM</label><input type="number" step="any" name="EngineRPM" required></div><div><label>Intake-air temperature</label><input type="number" step="any" name="IntakeAirTemperature" required></div>
+  <div><label>Average fuel consumption</label><input type="number" step="any" name="FuelConsumptionAverage" required></div><div><label>Manifold absolute pressure</label><input type="number" step="any" name="ManifoldAbsolutePressure" required></div>
+  <div><button class="button" type="submit">Predict road surface →</button></div>
+</form>{% if prediction_text %}<div class="result">Road surface: {{ prediction_text }}</div>{% endif %}{% if error %}<div class="result notice">{{ error }}</div>{% endif %}</section>
+{% endblock %}

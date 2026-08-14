@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Traffic Prediction | DriveSense AI{% endblock %}
+{% block content %}
+<section class="panel"><span class="eyebrow">Model 01</span><h1>Traffic congestion</h1><p>Enter the latest vehicle values to estimate traffic conditions.</p>
+<form action="{{ url_for('main.predict_traffic') }}" method="post" class="grid form-grid">
+  <div><label>Average vehicle speed</label><input type="number" step="any" name="VehicleSpeedAverage" required></div><div><label>Engine coolant temperature</label><input type="number" step="any" name="EngineCoolantTemperature" required></div>
+  <div><label>Engine RPM</label><input type="number" step="any" name="EngineRPM" required></div><div><label>Average fuel consumption</label><input type="number" step="any" name="FuelConsumptionAverage" required></div>
+  <div><label>Longitudinal acceleration</label><input type="number" step="any" name="LongitudinalAcceleration" required></div><div><label>Vehicle speed variance</label><input type="number" step="any" name="VehicleSpeedVariance" required></div>
+  <div><button class="button" type="submit">Predict traffic →</button></div>
+</form>{% if prediction_text %}<div class="result">Traffic condition: {{ prediction_text }}</div>{% endif %}{% if error %}<div class="result notice">{{ error }}</div>{% endif %}</section>
+{% endblock %}

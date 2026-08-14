@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Driving Style | DriveSense AI{% endblock %}
+{% block content %}
+<section class="panel"><span class="eyebrow">Model 02</span><h1>Driving style</h1><p>Assess whether the telemetry indicates an even pace or an aggressive driving pattern.</p>
+<form action="{{ url_for('main.predict_driving_style') }}" method="post" class="grid form-grid">
+  <div><label>Average vehicle speed</label><input type="number" step="any" name="VehicleSpeedAverage" required></div><div><label>Vehicle speed variance</label><input type="number" step="any" name="VehicleSpeedVariance" required></div>
+  <div><label>Average fuel consumption</label><input type="number" step="any" name="FuelConsumptionAverage" required></div><div><label>Vertical acceleration</label><input type="number" step="any" name="VerticalAcceleration" required></div>
+  <div><label>Longitudinal acceleration</label><input type="number" step="any" name="LongitudinalAcceleration" required></div><div><label>Engine RPM</label><input type="number" step="any" name="EngineRPM" required></div>
+  <div><button class="button" type="submit">Predict driving style →</button></div>
+</form>{% if prediction_text %}<div class="result">Driving style: {{ prediction_text }}</div>{% endif %}{% if error %}<div class="result notice">{{ error }}</div>{% endif %}</section>
+{% endblock %}

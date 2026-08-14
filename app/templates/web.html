@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}DriveSense AI | Vehicle Risk Assessment{% endblock %}
+{% block content %}
+<section class="panel">
+  <span class="eyebrow">Telemetry-informed decisions</span>
+  <h1>Turn vehicle signals into clear driving insights.</h1>
+  <p>Use the trained machine-learning models to estimate traffic congestion, driving style, and road-surface conditions from vehicle sensor values.</p>
+  <a class="button" href="{{ url_for('main.traffic') }}">Start an assessment →</a>
+</section>
+<section class="grid cards">
+  <article class="card"><div class="icon">◉</div><h3>Traffic conditions</h3><p>Estimate low, normal, or high congestion from speed, engine, and acceleration measurements.</p><a class="button" href="{{ url_for('main.traffic') }}">Check traffic</a></article>
+  <article class="card"><div class="icon">⌁</div><h3>Driving style</h3><p>Classify driving patterns as even-paced or aggressive using motion and vehicle telemetry.</p><a class="button" href="{{ url_for('main.driving_style') }}">Check style</a></article>
+  <article class="card"><div class="icon">▱</div><h3>Road surface</h3><p>Identify smooth, uneven, or rough road conditions using available sensor readings.</p><a class="button" href="{{ url_for('main.road_surface') }}">Check surface</a></article>
+</section>
+{% endblock %}

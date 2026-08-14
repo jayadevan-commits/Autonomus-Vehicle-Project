@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}About | DriveSense AI{% endblock %}
+{% block content %}
+<section class="panel"><span class="eyebrow">About the project</span><h1>Risk signals, made understandable.</h1><p>DriveSense AI is a research-oriented project that demonstrates how labeled vehicle telemetry can support traffic, driver-behaviour, and road-condition classification.</p>
+<div class="grid cards"><article class="card"><h3>Input</h3><p>Speed, acceleration, engine, temperature, fuel-consumption, and pressure measurements.</p></article><article class="card"><h3>Processing</h3><p>Data is cleaned and used to train separate Random Forest classification models.</p></article><article class="card"><h3>Output</h3><p>Human-readable condition categories that can support exploratory safety analysis.</p></article></div>
+<div class="result notice">This is a demonstration project. Do not use its predictions as the sole basis for vehicle-safety decisions.</div></section>
+{% endblock %}

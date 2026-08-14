@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}DriveSense AI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <a class="brand" href="{{ url_for('main.home') }}"><span class="brand-mark">◆</span>DriveSense AI</a>
+      <div class="nav-links">
+        <a href="{{ url_for('main.traffic') }}">Traffic</a><a href="{{ url_for('main.driving_style') }}">Driving style</a><a href="{{ url_for('main.road_surface') }}">Road surface</a><a href="{{ url_for('main.about') }}">About</a>
+      </div>
+    </nav>
+    <main>{% block content %}{% endblock %}</main>
+    <footer>DriveSense AI · Experimental vehicle telemetry risk assessment</footer>
+  </div>
+</body>
+</html>
